@@ -27,7 +27,7 @@ Users should be able to:
 ### Links
 
 - [Solution](https://github.com/ak4391076/digital-bank-landing-page-solution/)
-- [Live site](https://your-live-site-url.com)
+- [Live site](https://ak4391076.github.io/digital-bank-landing-page-solution/)
 
 ## My process
 
