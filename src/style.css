@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Public Sans";
+  src: url("./assets/fonts/public-sans-latin-wght-normal-variable.woff2")
+    format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Public Sans", sans-serif;
+  --color-*: initial;
+  --color-emerald-500: hsl(136deg 65% 51%);
+  --color-cyan-500: hsl(192deg 70% 51%);
+  --color-slate-100: hsl(220deg 16% 96%);
+  --color-slate-400: hsl(233deg 8% 62%);
+  --color-slate-900: hsl(233deg 26% 24%);
+  --color-gray-50: hsl(0deg 0% 98%);
+  --color-white: hsl(0deg 0% 100%);
+  --background-image-mobile: url("./assets/images/bg-intro-mobile.svg");
+  --background-image-desktop: url("./assets/images/bg-intro-desktop.svg");
+}
+
+@theme inline {
+  --background-image-gradient: linear-gradient(
+    15deg,
+    var(--color-cyan-500) 0%,
+    var(--color-emerald-500) 90%
+  );
+  --background-image-gradient-muted: linear-gradient(
+    15deg,
+    color-mix(in srgb, var(--color-cyan-500) 60%, transparent) 0%,
+    color-mix(in srgb, var(--color-emerald-500) 60%, transparent) 90%
+  );
+  --background-image-overlay: linear-gradient(
+    to bottom,
+    var(--color-slate-900),
+    transparent
+  );
+}
+
+@layer base {
+  h1,
+  h2 {
+    letter-spacing: -0.02em;
+  }
+
+  h3 {
+    letter-spacing: -0.015em;
+  }
+
+  :where(a, button):focus-visible {
+    outline: 3px solid var(--color-cyan-500);
+    outline-offset: 3px;
+  }
+
+  /* White ring on the dark footer */
+  :where(footer) :where(a):focus-visible {
+    outline-color: var(--color-white);
+  }
+}
+
+@utility nav-link {
+  @apply block py-2;
+
+  @variant md {
+    @apply relative flex h-full flex-col justify-center p-0;
+
+    &:is(:hover, :focus-visible) {
+      @apply text-slate-900;
+
+      &::after {
+        @apply absolute inset-x-0 bottom-0 h-1 bg-gradient;
+        content: "";
+      }
+    }
+  }
+}
+
+@utility request-invite-link {
+  @apply rounded-full bg-gradient px-8 py-3 text-sm font-bold text-white;
+
+  &:hover {
+    @apply bg-gradient-muted;
+  }
+}

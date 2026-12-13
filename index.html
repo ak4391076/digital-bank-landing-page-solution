@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Solution to Digital bank landing page challenge on Frontend Mentor"
+    />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+
+    <title>Frontend Mentor | Digital bank landing page solution</title>
+
+    <link
+      rel="preload"
+      href="/src/assets/fonts/public-sans-latin-wght-normal-variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link href="/src/style.css" rel="stylesheet" />
+  </head>
+  <body class="bg-gray-50 font-sans antialiased">
+    <a
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-20 focus:rounded-sm focus:bg-white focus:px-4 focus:py-2 focus:text-slate-900"
+      href="#main"
+    >
+      Skip to content
+    </a>
+    <header
+      class="fixed top-0 right-0 left-0 z-10 flex h-16 bg-white md:h-20"
+      id="header"
+    >
+      <div
+        class="mx-auto flex max-w-309.5 grow items-center justify-between px-6 lg:px-16"
+      >
+        <a href="#">
+          <img
+            src="/src/assets/images/logo-dark.svg"
+            alt="Digitalbank"
+            width="154"
+            height="22"
+          />
+        </a>
+        <button
+          id="nav-toggle"
+          class="group grid size-11 cursor-pointer place-items-center rounded-sm aria-expanded:-mr-3.25 aria-[expanded=false]:-mr-2.5 md:hidden"
+          type="button"
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <img
+            class="group-aria-expanded:hidden"
+            src="/src/assets/icons/icon-hamburger.svg"
+            alt=""
+            width="24"
+            height="11"
+          />
+          <img
+            class="hidden group-aria-expanded:block"
+            src="/src/assets/icons/icon-close.svg"
+            alt=""
+            width="18"
+            height="19"
+          />
+        </button>
+        <nav
+          id="nav-menu"
+          aria-label="Main navigation"
+          class="fixed top-16 right-0 bottom-0 left-0 hidden bg-overlay px-6 pt-6 data-[state=open]:flex data-[state=open]:flex-col md:static md:block md:self-stretch md:bg-none md:p-0"
+          data-state="closed"
+        >
+          <ul
+            class="flex flex-col rounded-sm bg-white py-5.5 text-center text-lg text-slate-900 md:h-full md:flex-row md:gap-8 md:rounded-none md:p-0 md:text-sm md:text-slate-400"
+          >
+            <li>
+              <a class="nav-link" href="#">Home</a>
+            </li>
+            <li>
+              <a class="nav-link" href="#">About</a>
+            </li>
+            <li>
+              <a class="nav-link" href="#">Contact</a>
+            </li>
+            <li>
+              <a class="nav-link" href="#">Blog</a>
+            </li>
+            <li>
+              <a class="nav-link" href="#">Careers</a>
+            </li>
+          </ul>
+        </nav>
+        <a class="hidden request-invite-link md:block" href="#">
+          Request Invite
+        </a>
+      </div>
+    </header>
+    <main id="main">
+      <section
+        class="relative flex flex-col items-center gap-8 overflow-x-clip pb-14 lg:h-183.75 lg:justify-center lg:gap-0 lg:pt-20 lg:pb-0"
+      >
+        <div
+          class="pointer-events-none absolute inset-0 overflow-hidden"
+          aria-hidden="true"
+        >
+          <div
+            class="absolute inset-x-0 top-0 aspect-375/423 bg-mobile bg-cover bg-top bg-no-repeat lg:inset-x-auto lg:-top-45 lg:left-[calc(50%-6rem)] lg:aspect-auto lg:h-258.5 lg:w-317.75 lg:bg-desktop lg:bg-auto lg:bg-top-left"
+          ></div>
+        </div>
+        <div
+          class="relative mt-[-16%] w-[calc(100%-2rem)] lg:absolute lg:-top-21.25 lg:left-[calc(50%+5.25rem)] lg:mt-0 lg:w-191.75"
+        >
+          <img
+            class="h-auto w-full"
+            src="/src/assets/images/image-mockups.webp"
+            alt="Digitalbank mobile app screens showing account balances"
+            width="767"
+            height="939"
+            fetchpriority="high"
+          />
+        </div>
+        <div
+          class="relative flex w-full flex-col items-center gap-6 px-6 text-center lg:mx-auto lg:max-w-311 lg:items-start lg:px-16 lg:text-left"
+        >
+          <div
+            class="flex max-w-111 flex-col items-center gap-6 lg:items-start"
+          >
+            <h1
+              class="text-[2.5rem] leading-[1.2] font-light text-balance text-slate-900 lg:text-[3.5rem]"
+            >
+              Next generation digital banking
+            </h1>
+            <p
+              class="text-sm leading-4 text-slate-400 lg:text-lg lg:leading-7 lg:tracking-[-0.015em]"
+            >
+              Take your financial life online. Your Digitalbank account will be
+              a one-stop-shop for spending, saving, budgeting, investing, and
+              much more.
+            </p>
+            <a class="request-invite-link" href="#"> Request Invite </a>
+          </div>
+        </div>
+      </section>
+      <section class="bg-slate-100" aria-labelledby="why-heading">
+        <div
+          class="flex flex-col items-center gap-12 px-6 py-16 text-center lg:mx-auto lg:max-w-311 lg:items-start lg:gap-17.5 lg:px-16 lg:pt-24.5 lg:pb-25 lg:text-left"
+        >
+          <div class="flex max-w-129.5 flex-col gap-3 lg:max-w-158.75 lg:gap-9">
+            <h2
+              class="text-[2rem] leading-[1.2] font-light text-slate-900 lg:text-[2.5rem] lg:leading-[1.15]"
+              id="why-heading"
+            >
+              Why choose Digitalbank?
+            </h2>
+            <p
+              class="text-sm leading-4 text-slate-400 lg:text-lg lg:leading-normal lg:tracking-[-0.015em]"
+            >
+              We leverage Open Banking to turn your bank account into your
+              financial hub. Control your finances like never before.
+            </p>
+          </div>
+          <ul
+            class="grid max-w-90 grid-cols-1 gap-8 md:max-w-none md:grid-cols-2 md:text-left lg:grid-cols-4"
+          >
+            <li class="flex flex-col items-center gap-10 md:items-start">
+              <img
+                src="/src/assets/icons/icon-online.svg"
+                alt=""
+                width="72"
+                height="72"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="flex flex-col gap-6">
+                <h3
+                  class="text-2xl leading-[1.2] font-light text-slate-900 lg:leading-8"
+                >
+                  Online Banking
+                </h3>
+                <p
+                  class="text-sm leading-4 text-slate-400 lg:text-base lg:leading-relaxed lg:tracking-[-0.015em]"
+                >
+                  Our modern web and mobile applications allow you to keep track
+                  of your finances wherever you are in the world.
+                </p>
+              </div>
+            </li>
+            <li class="flex flex-col items-center gap-10 md:items-start">
+              <img
+                src="/src/assets/icons/icon-budgeting.svg"
+                alt=""
+                width="72"
+                height="72"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="flex flex-col gap-6">
+                <h3
+                  class="text-2xl leading-[1.2] font-light text-slate-900 lg:leading-8"
+                >
+                  Simple Budgeting
+                </h3>
+                <p
+                  class="text-sm leading-4 text-slate-400 lg:text-base lg:leading-relaxed lg:tracking-[-0.015em]"
+                >
+                  See exactly where your money goes each month. Receive
+                  notifications when you’re close to hitting your limits.
+                </p>
+              </div>
+            </li>
+            <li class="flex flex-col items-center gap-10 md:items-start">
+              <img
+                src="/src/assets/icons/icon-onboarding.svg"
+                alt=""
+                width="72"
+                height="72"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="flex flex-col gap-6">
+                <h3
+                  class="text-2xl leading-[1.2] font-light text-slate-900 lg:leading-8"
+                >
+                  Fast Onboarding
+                </h3>
+                <p
+                  class="text-sm leading-4 text-slate-400 lg:text-base lg:leading-relaxed lg:tracking-[-0.015em]"
+                >
+                  We don’t do branches. Open your account in minutes online and
+                  start taking control of your finances right away.
+                </p>
+              </div>
+            </li>
+            <li class="flex flex-col items-center gap-10 md:items-start">
+              <img
+                src="/src/assets/icons/icon-api.svg"
+                alt=""
+                width="72"
+                height="72"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="flex flex-col gap-6">
+                <h3
+                  class="text-2xl leading-[1.2] font-light text-slate-900 lg:leading-8"
+                >
+                  Open API
+                </h3>
+                <p
+                  class="text-sm leading-4 text-slate-400 lg:text-base lg:leading-relaxed lg:tracking-[-0.015em]"
+                >
+                  Manage your savings, investments, pension, and much more from
+                  one account. Tracking your money has never been easier.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section
+        class="flex flex-col items-center gap-12 px-6 py-16 lg:mx-auto lg:max-w-311 lg:items-start lg:gap-14 lg:px-16 lg:pt-21.5 lg:pb-21"
+        aria-labelledby="articles-heading"
+      >
+        <h2
+          class="text-[2rem] leading-[1.2] font-light text-slate-900 lg:text-[2.5rem] lg:leading-[1.15]"
+          id="articles-heading"
+        >
+          Latest Articles
+        </h2>
+        <ul
+          class="grid max-w-90 grid-cols-1 gap-4 md:max-w-none md:grid-cols-2 lg:grid-cols-4 lg:gap-8"
+        >
+          <li>
+            <article
+              class="h-full overflow-hidden rounded-[0.3125rem] bg-white"
+            >
+              <img
+                class="h-50 w-full object-cover"
+                src="/src/assets/images/image-currency.webp"
+                alt=""
+                width="533"
+                height="400"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="flex flex-col gap-3 px-8 pt-6 pb-7 lg:px-5">
+                <p class="text-[0.625rem] text-slate-400">By Claire Robinson</p>
+                <div class="flex flex-col gap-1.5">
+                  <h3 class="text-base leading-tight font-light">
+                    <a class="text-slate-900 hover:text-emerald-500" href="#">
+                      Receive money in any currency with no fees
+                    </a>
+                  </h3>
+                  <p class="text-sm leading-4 text-slate-400">
+                    The world is getting smaller and we’re becoming more mobile.
+                    So why should you be forced to only receive money in a
+                    single ...
+                  </p>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article
+              class="h-full overflow-hidden rounded-[0.3125rem] bg-white"
+            >
+              <img
+                class="h-50 w-full object-cover"
+                src="/src/assets/images/image-restaurant.webp"
+                alt=""
+                width="600"
+                height="400"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="flex flex-col gap-3 px-8 pt-6 pb-7 lg:px-5">
+                <p class="text-[0.625rem] text-slate-400">By Wilson Hutton</p>
+                <div class="flex flex-col gap-1.5">
+                  <h3 class="text-base leading-tight font-light">
+                    <a class="text-slate-900 hover:text-emerald-500" href="#">
+                      Treat yourself without worrying about money
+                    </a>
+                  </h3>
+                  <p class="text-sm leading-4 text-slate-400">
+                    Our simple budgeting feature allows you to separate out your
+                    spending and set realistic limits each month. That means you
+                    ...
+                  </p>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article
+              class="h-full overflow-hidden rounded-[0.3125rem] bg-white"
+            >
+              <img
+                class="h-50 w-full object-cover"
+                src="/src/assets/images/image-plane.webp"
+                alt=""
+                width="602"
+                height="400"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="flex flex-col gap-3 px-8 pt-6 pb-7 lg:px-5">
+                <p class="text-[0.625rem] text-slate-400">By Wilson Hutton</p>
+                <div class="flex flex-col gap-1.5">
+                  <h3 class="text-base leading-tight font-light">
+                    <a class="text-slate-900 hover:text-emerald-500" href="#">
+                      Take your Digitalbank card wherever you go
+                    </a>
+                  </h3>
+                  <p class="text-sm leading-4 text-slate-400">
+                    We want you to enjoy your travels. This is why we don’t
+                    charge any fees on purchases while you’re abroad. We’ll even
+                    ...
+                  </p>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article
+              class="h-full overflow-hidden rounded-[0.3125rem] bg-white"
+            >
+              <img
+                class="h-50 w-full object-cover"
+                src="/src/assets/images/image-confetti.webp"
+                alt=""
+                width="600"
+                height="400"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="flex flex-col gap-3 px-8 pt-6 pb-7 lg:px-5">
+                <p class="text-[0.625rem] text-slate-400">By Claire Robinson</p>
+                <div class="flex flex-col gap-1.5">
+                  <h3 class="text-base leading-tight font-light">
+                    <a class="text-slate-900 hover:text-emerald-500" href="#">
+                      Our invite-only Beta accounts are now live!
+                    </a>
+                  </h3>
+                  <p class="text-sm leading-4 text-slate-400">
+                    After a lot of hard work by the whole team, we’re excited to
+                    launch our closed beta. It’s easy to request an invite
+                    through ...
+                  </p>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer
+      class="flex flex-col items-center bg-slate-900 py-14 lg:px-16 lg:pt-11.5 lg:pb-11"
+    >
+      <div
+        class="flex w-full max-w-277.5 flex-col gap-6 lg:flex-row lg:justify-between lg:gap-4"
+      >
+        <div class="flex flex-col gap-6 lg:flex-row lg:gap-28">
+          <div
+            class="flex flex-col items-center gap-6 lg:items-start lg:justify-between lg:gap-4"
+          >
+            <a href="#">
+              <img
+                class="w-38.25"
+                src="/src/assets/images/logo-light.svg"
+                alt="Digitalbank"
+                width="153"
+                height="21"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <ul class="flex lg:-mb-2 lg:-ml-2" aria-label="Social media">
+              <li>
+                <a
+                  class="grid size-9 place-items-center text-white hover:text-emerald-500"
+                  href="#"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill="currentColor"
+                      d="M18.896 0H1.104C.494 0 0 .494 0 1.104v17.793C0 19.506.494 20 1.104 20h9.58v-7.745H8.076V9.237h2.606V7.01c0-2.583 1.578-3.99 3.883-3.99 1.104 0 2.052.082 2.329.119v2.7h-1.598c-1.254 0-1.496.597-1.496 1.47v1.928h2.989l-.39 3.018h-2.6V20h5.098c.608 0 1.102-.494 1.102-1.104V1.104C20 .494 19.506 0 18.896 0z"
+                    />
+                  </svg>
+                  <span class="sr-only">Facebook</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="grid size-9 place-items-center text-white hover:text-emerald-500"
+                  href="#"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="21"
+                    height="20"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill="currentColor"
+                      d="M10.333 0c-5.522 0-10 4.478-10 10 0 5.523 4.478 10 10 10 5.523 0 10-4.477 10-10 0-5.522-4.477-10-10-10zm3.701 14.077c-1.752.12-5.653.12-7.402 0C4.735 13.947 4.514 13.018 4.5 10c.014-3.024.237-3.947 2.132-4.077 1.749-.12 5.651-.12 7.402 0 1.898.13 2.118 1.059 2.133 4.077-.015 3.024-.238 3.947-2.133 4.077zM8.667 8.048l4.097 1.949-4.097 1.955V8.048z"
+                    />
+                  </svg>
+                  <span class="sr-only">YouTube</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="grid size-9 place-items-center text-white hover:text-emerald-500"
+                  href="#"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="21"
+                    height="18"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill="currentColor"
+                      d="M20.667 2.797a8.192 8.192 0 01-2.357.646 4.11 4.11 0 001.804-2.27 8.22 8.22 0 01-2.606.996A4.096 4.096 0 0014.513.873c-2.649 0-4.595 2.472-3.997 5.038a11.648 11.648 0 01-8.457-4.287 4.109 4.109 0 001.27 5.478A4.086 4.086 0 011.47 6.59c-.045 1.901 1.317 3.68 3.29 4.075a4.113 4.113 0 01-1.853.07 4.106 4.106 0 003.834 2.85 8.25 8.25 0 01-6.075 1.7 11.616 11.616 0 006.29 1.843c7.618 0 11.922-6.434 11.662-12.205a8.354 8.354 0 002.048-2.124z"
+                    />
+                  </svg>
+                  <span class="sr-only">Twitter</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="grid size-9 place-items-center text-white hover:text-emerald-500"
+                  href="#"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill="currentColor"
+                      d="M10 0C4.478 0 0 4.477 0 10c0 4.237 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.182-.78 1.172-4.97 1.172-4.97s-.299-.6-.299-1.486c0-1.39.806-2.428 1.81-2.428.852 0 1.264.64 1.264 1.408 0 .858-.545 2.14-.828 3.33-.236.995.5 1.807 1.48 1.807 1.778 0 3.144-1.874 3.144-4.58 0-2.393-1.72-4.068-4.177-4.068-2.845 0-4.515 2.135-4.515 4.34 0 .859.331 1.781.745 2.281a.3.3 0 01.069.288l-.278 1.133c-.044.183-.145.223-.335.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.965-.525-2.291-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.522 0 10-4.477 10-10S15.522 0 10 0z"
+                    />
+                  </svg>
+                  <span class="sr-only">Pinterest</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  class="grid size-9 place-items-center text-white hover:text-emerald-500"
+                  href="#"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="21"
+                    height="20"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill="currentColor"
+                      d="M10.333 1.802c2.67 0 2.987.01 4.042.059 2.71.123 3.976 1.409 4.1 4.099.048 1.054.057 1.37.057 4.04 0 2.672-.01 2.988-.058 4.042-.124 2.687-1.386 3.975-4.099 4.099-1.055.048-1.37.058-4.042.058-2.67 0-2.986-.01-4.04-.058-2.717-.124-3.976-1.416-4.1-4.1-.048-1.054-.058-1.37-.058-4.041 0-2.67.01-2.986.058-4.04.124-2.69 1.387-3.977 4.1-4.1 1.054-.048 1.37-.058 4.04-.058zm0-1.802C7.618 0 7.278.012 6.211.06 2.579.227.56 2.242.394 5.877.345 6.944.334 7.284.334 10s.011 3.057.06 4.123c.166 3.632 2.181 5.65 5.816 5.817 1.068.048 1.408.06 4.123.06 2.716 0 3.057-.012 4.124-.06 3.628-.167 5.651-2.182 5.816-5.817.049-1.066.06-1.407.06-4.123s-.011-3.056-.06-4.122C20.11 2.249 18.093.228 14.458.06 13.39.01 13.049 0 10.333 0zm0 4.865a5.135 5.135 0 100 10.27 5.135 5.135 0 000-10.27zm0 8.468a3.333 3.333 0 110-6.666 3.333 3.333 0 010 6.666zm5.339-9.87a1.2 1.2 0 10-.001 2.4 1.2 1.2 0 000-2.4z"
+                    />
+                  </svg>
+                  <span class="sr-only">Instagram</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <nav aria-label="Footer navigation">
+            <ul
+              class="grid grid-cols-1 gap-3 text-center text-sm text-slate-100 lg:grid-flow-col lg:grid-cols-none lg:grid-rows-3 lg:gap-x-33 lg:gap-y-5 lg:text-left"
+            >
+              <li>
+                <a class="hover:text-emerald-500" href="#">About Us</a>
+              </li>
+              <li>
+                <a class="hover:text-emerald-500" href="#">Contact</a>
+              </li>
+              <li>
+                <a class="hover:text-emerald-500" href="#">Blog</a>
+              </li>
+              <li>
+                <a class="hover:text-emerald-500" href="#">Careers</a>
+              </li>
+              <li>
+                <a class="hover:text-emerald-500" href="#">Support</a>
+              </li>
+              <li>
+                <a class="hover:text-emerald-500" href="#">Privacy Policy</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+        <div
+          class="mt-1.5 flex flex-col items-center gap-5 lg:mt-0.5 lg:items-end lg:gap-5.5"
+        >
+          <a class="request-invite-link" href="#">Request Invite</a>
+          <small class="text-sm text-slate-400">
+            &copy; Digitalbank. All Rights Reserved
+          </small>
+        </div>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
